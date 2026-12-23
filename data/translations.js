@@ -69,7 +69,7 @@ export const translations = {
       stats: [
         { label: "Base", value: "Angré, Abidjan — Côte d'Ivoire" },
         { label: "Formation", value: "Master 2 Big Data & IA — ESATIC / ESTIA" },
-        { label: "Langues", value: "Français (C2) · Anglais (B1)" },
+        { label: "Langues", value: "Français · Anglais (A2)" },
         { label: "Recherche", value: "Stage 6 mois Data / IA — dès maintenant" },
       ],
       interestsLabel: "Centres d'intérêt",
@@ -304,7 +304,7 @@ export const translations = {
       stats: [
         { label: "Based in", value: "Angré, Abidjan — Côte d'Ivoire" },
         { label: "Education", value: "Master 2 Big Data & AI — ESATIC / ESTIA" },
-        { label: "Languages", value: "French (C2) · English (B1)" },
+        { label: "Languages", value: "French · English (A2)" },
         { label: "Looking for", value: "6-month Data / AI internship — now" },
       ],
       interestsLabel: "Interests",

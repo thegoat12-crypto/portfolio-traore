@@ -11,7 +11,7 @@ export const profile = {
   siteUrl: "https://traoremhd.vercel.app",
 
   // CV téléchargeable (fichier dans /public). null = bouton masqué.
-  cv: "/cv-traore-zie.pdf",
+  cv: "CV TRAORE ZIE MOHAMED JR M2 BIHAR 26-27.pdf",
 
   // Photo (fichier dans /public, portrait 3:4). null = portrait illustré avec initiales.
   photo: "/photo-zie.jpg",
