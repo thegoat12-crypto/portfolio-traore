@@ -41,6 +41,12 @@ const nextConfig = {
   reactCompiler: true,
   // ne pas annoncer la techno du serveur
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // Ancien CV : les liens déjà partagés mènent au CV à jour (même fichier que `cv` dans data/profile.js)
+      { source: "/cv-traore-zie.pdf", destination: "/CV%20TRAORE%20ZIE%20MOHAMED%20JR%20M2%20BIHAR%2026-27.pdf", permanent: false },
+    ];
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

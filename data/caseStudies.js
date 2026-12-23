@@ -22,6 +22,7 @@ export const caseStudies = {
       caption: "ÉTUDE DE CAS",
       event: "Hackathon Data for Development — World Data Lab · Mai 2026",
       title: "Chômage des jeunes femmes en Côte d'Ivoire : prévisions 2025–2035",
+      description: "Étude de cas : prévision du chômage des jeunes femmes en Côte d'Ivoire jusqu'en 2035, avec Python et une régression linéaire (hackathon World Data Lab).",
       subtitle: "Axe B — Prévision · Axe C — Disparités de genre",
       keyFigureLabel: "jeunes femmes hors du marché du travail",
       keyFigure: `1${NB}205${NB}974`,

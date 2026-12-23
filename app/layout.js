@@ -7,6 +7,7 @@ import BackgroundFX from "@/components/ui/BackgroundFX";
 import SoundToggle from "@/components/ui/SoundToggle";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 // Polices auto-hébergées par next/font : pas de requête vers Google, pas de saut de texte.
@@ -20,8 +21,7 @@ const description =
   "Portfolio de Traoré Zié Mohamed Allassane Junior, étudiant en Master 2 Big Data & IA (ESATIC / ESTIA) et développeur fullstack à Abidjan. Disponible immédiatement pour un stage de six mois en Data / IA.";
 
 export const metadata = {
-  // URL publique du site (aperçus de partage). NEXT_PUBLIC_SITE_URL la remplace si besoin.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || profile.siteUrl),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   authors: [{ name: profile.name }],

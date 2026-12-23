@@ -9,7 +9,7 @@
 - Recherche : **stage de 6 mois en Data / IA** (ou développement fullstack), disponible immédiatement.
 - Expériences : stagiaire consultant junior chez **Blo SARL** (déc. 2024 – jan. 2026, GRC bancaire sur SoftExpert) ; stagiaire développeur chez **Ebenyx Technologies** (2023, Java/Angular JSF) ; **hackathon World Data Lab** (mai 2026) ; **Ivoire-Culture Connect** (bornes IoT, 2e place, 2025).
 - Compétences : Python, SQL, R, JavaScript, Pandas, NumPy, régression OLS, Power BI, Excel, Matplotlib, Django, React, Next.js, Flutter, PostgreSQL, MySQL, Git, Docker, Vercel, Ollama.
-- Langues : français (C2), anglais (B1).
+- Langues : français (C2), anglais (A2).
 
 ## 2. Le portfolio
 

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/sections/CaseStudy";
 import { caseStudies } from "@/data/caseStudies";
+import { caseStudyMetadata } from "@/lib/metadata";
 
 const KIND = "projets";
 
@@ -12,9 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const cs = caseStudies[slug];
-  if (!cs) return {};
-  return { title: `${cs.fr.title} | Traoré Zié`, description: cs.fr.subtitle };
+  return caseStudyMetadata(slug);
 }
 
 export default async function Page({ params }) {

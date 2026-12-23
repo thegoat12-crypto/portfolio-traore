@@ -11,7 +11,8 @@ export const profile = {
   siteUrl: "https://traoremhd.vercel.app",
 
   // CV téléchargeable (fichier dans /public). null = bouton masqué.
-  cv: "CV TRAORE ZIE MOHAMED JR M2 BIHAR 26-27.pdf",
+  // Si le nom du fichier change, mettre aussi à jour la redirection dans next.config.mjs.
+  cv: "/CV TRAORE ZIE MOHAMED JR M2 BIHAR 26-27.pdf",
 
   // Photo (fichier dans /public, portrait 3:4). null = portrait illustré avec initiales.
   photo: "/photo-zie.jpg",
@@ -74,7 +75,7 @@ export const profile = {
   projects: [
     { id: "data-chomage", stack: ["Python", "Pandas", "NumPy", "SciPy (OLS)", "Matplotlib", "Seaborn", "API Claude"], github: "https://github.com/thegoat12-crypto/hackathon-wdl-chomage", caseStudy: "/projets/hackathon-wdl-chomage", color: "cyan", kind: "data", images: ["/projets/data-1.webp", "/projets/data-2.webp", "/projets/data-3.webp", "/projets/data-4.webp", "/projets/data-5.webp"], fit: "contain" },
     { id: "monster", caseStudy: "/projets/monster", stack: ["Python", "Ollama", "Qwen3 4B (local)", "Recherche web"], github: null, color: "yellow", kind: "ai", images: ["/projets/monster-1.webp", "/projets/monster-2.webp"], fit: "contain", dark: true },
-    { id: "parfumerie", caseStudy: "/projets/manus-scents", stack: ["Next.js", "React", "Django", "PostgreSQL"], github: "https://github.com/thegoat12-crypto/perfume-ecommerce", color: "pink", kind: "web", images: ["/projets/parfum-1.webp", "/projets/parfum-2.webp", "/projets/parfum-3.webp", "/projets/parfum-4.webp"] },
+    { id: "parfumerie", caseStudy: "/projets/manus-scents", stack: ["Next.js", "React", "Django"], github: "https://github.com/thegoat12-crypto/perfume-ecommerce", color: "pink", kind: "web", images: ["/projets/parfum-1.webp", "/projets/parfum-2.webp", "/projets/parfum-3.webp", "/projets/parfum-4.webp"] },
     { id: "oquartier", caseStudy: "/projets/oquartier", stack: ["Flutter", "Dart"], github: null, color: "cyan", kind: "mobile", images: [] },
   ],
 };
