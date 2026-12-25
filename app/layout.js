@@ -79,6 +79,10 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         {/* "<" échappé : un texte contenant "</script>" ne pourra jamais casser la balise */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
+        {/* sans JavaScript, l'intro ne pourrait pas se fermer : on affiche directement le site */}
+        <noscript>
+          <style>{`.splash{display:none}.reveal{opacity:1;translate:none}`}</style>
+        </noscript>
       </head>
       <body>
         <LanguageProvider>

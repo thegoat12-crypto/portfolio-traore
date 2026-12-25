@@ -11,6 +11,7 @@ const INTERVAL = 3200;
 // Diaporama d'un projet : vraies captures (meta.images) ou, à défaut, illustrations dessinées.
 // Défile seul quand il est à l'écran, s'arrête au survol, au focus clavier
 // et quand l'utilisateur a demandé moins d'animations.
+// Au doigt : glisser change d'image et arrête le défilement jusqu'à ce qu'on quitte le diaporama.
 export default function ProjectCarousel({ meta, title, labels, bg }) {
   const hasImages = meta.images?.length > 0;
   const slides = hasImages ? meta.images : mockups[meta.kind] ?? [];
@@ -21,11 +22,18 @@ export default function ProjectCarousel({ meta, title, labels, bg }) {
   const [inView, setInView] = useState(false);
   const reducedMotion = useReducedMotion();
   const ref = useRef(null);
+  const touch = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.4 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (!entry.isIntersecting) setPaused(false);
+      },
+      { threshold: 0.4 },
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -38,10 +46,20 @@ export default function ProjectCarousel({ meta, title, labels, bg }) {
 
   const go = (step) => setIndex((i) => (i + step + count) % count);
 
+  function onTouchEnd(e) {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    go(dx < 0 ? 1 : -1);
+    setPaused(true);
+  }
+
   return (
     <div
       ref={ref}
-      className={`relative h-56 overflow-hidden border-b-[3px] border-current sm:h-64 ${bg}`}
+      className={`relative h-56 touch-pan-y touch-pinch-zoom overflow-hidden border-b-[3px] border-current sm:h-64 ${bg}`}
       role="region"
       aria-roledescription="carousel"
       aria-label={title}
@@ -49,6 +67,9 @@ export default function ProjectCarousel({ meta, title, labels, bg }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onTouchStart={(e) => (touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null)}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={() => (touch.current = null)}
     >
       <div
         className="flex h-full transition-transform duration-500"
@@ -104,7 +125,8 @@ export default function ProjectCarousel({ meta, title, labels, bg }) {
                 onClick={() => setIndex(i)}
                 aria-label={`${labels.slide} ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
-                className={`h-2.5 rounded-full border-2 border-ink transition-all ${i === index ? "w-6 bg-yellow" : "w-2.5 bg-paper"}`}
+                // before: zone de toucher agrandie, invisible
+                className={`relative h-2.5 rounded-full border-2 border-ink transition-all before:absolute before:-inset-x-[5px] before:-inset-y-2.5 ${i === index ? "w-6 bg-yellow" : "w-2.5 bg-paper"}`}
               />
             ))}
           </div>

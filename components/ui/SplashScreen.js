@@ -84,6 +84,8 @@ function Splash() {
   const phaseRef = useRef("off");
   const timers = useRef([]);
   const done = useRef(false);
+  const root = useRef(null);
+  const open = phase !== "exit" && phase !== "gone";
 
   const go = useCallback((p) => {
     phaseRef.current = p;
@@ -96,6 +98,8 @@ function Splash() {
     (withMusic) => {
       if (done.current) return;
       done.current = true;
+      // sinon une minuterie en attente (neige → image) rallumerait l'intro après sa fermeture
+      timers.current.forEach(clearTimeout);
       if (withMusic && soundPref()) startMusic();
       go("exit");
       later(() => go("gone"), EXIT_MS);
@@ -130,8 +134,13 @@ function Splash() {
     list.push(setTimeout(() => turnOn(false), AUTO_ON));
     list.push(setTimeout(() => exit(false), AUTO_EXIT));
     const onKey = (e) => {
-      if (e.key === "Enter" || e.key === " ") enter();
+      if (done.current) return;
       if (e.key === "Escape") exit(false);
+      if (e.key !== "Enter" && e.key !== " ") return;
+      // sur le bouton, le navigateur envoie déjà un clic : ne pas compter l'appui deux fois
+      if (e.target.closest?.("button") && !e.repeat) return;
+      e.preventDefault(); // touche maintenue, ou Espace qui ferait défiler la page derrière
+      if (!e.repeat) enter();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -140,10 +149,19 @@ function Splash() {
     };
   }, [turnOn, exit, enter]);
 
+  // tant que l'intro couvre l'écran, le reste de la page est hors d'atteinte (Tab, lecteurs d'écran)
+  useEffect(() => {
+    if (!open) return;
+    const others = [...root.current.parentElement.children].filter((el) => el !== root.current);
+    others.forEach((el) => (el.inert = true));
+    return () => others.forEach((el) => (el.inert = false));
+  }, [open]);
+
   if (phase === "gone") return null;
 
   return (
     <div
+      ref={root}
       className={`splash fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-ink px-4 text-paper transition-opacity ${
         phase === "exit" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
