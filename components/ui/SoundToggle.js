@@ -6,8 +6,8 @@ import { profile } from "@/data/profile";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { isPlaying, onSoundChange, soundPref, startMusic, toggleMusic } from "@/lib/sound";
 
-// Bouton son (bas droite). La musique est activée par défaut et démarre au premier
-// geste du visiteur (le navigateur l'exige) ; un clic ici la coupe ou la relance.
+// Bouton son (bas droite). La musique est coupée par défaut ; un clic ici la lance ou la
+// coupe. Le choix est mémorisé : elle reprend au premier geste de la visite suivante.
 export default function SoundToggle() {
   const { t } = useLanguage();
   const [on, setOn] = useState(false);
@@ -15,7 +15,7 @@ export default function SoundToggle() {
   useEffect(() => {
     const off = onSoundChange(setOn);
     setTimeout(() => setOn(isPlaying()), 0);
-    // si l'intro a été passée sans clic : démarrer au premier geste sur la page
+    // musique déjà activée lors d'une visite précédente : reprendre au premier geste
     const first = (e) => {
       if (e.target.closest?.("[data-sound-toggle]")) return;
       if (soundPref()) startMusic();

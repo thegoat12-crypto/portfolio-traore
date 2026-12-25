@@ -22,7 +22,7 @@
 Style **comics « Spider-Verse » original** (aucun logo, nom ou image Marvel) : couleurs rose `#ff2e88`, cyan `#00c2d1`, jaune `#ffd400`, encre `#0a0a12`, papier `#f5f3ec` ; police Anton (titres, avec décalage cyan/rose « misprint »), Inter, Space Mono, Bangers ; trames de points, encadrés « ÉPISODE 0X », thème clair / sombre (bouton noir « SOMBRE » / blanc « CLAIR »), bilingue FR / EN. Animations douces et légères (uniquement `transform` / `opacity`), coupées si l'utilisateur a demandé moins d'animations. Le site doit rester **fluide et lisible pour un recruteur**.
 
 ### Ce que contient le site (dans l'ordre)
-1. **Intro** : grande télé cathodique réaliste, éteinte au départ ; clic « Allumer la télé » → son de télé (synthétisé, Web Audio) + neige + mon personnage BD à l'écran → la musique de fond démarre. Jouée **une seule fois par chargement** du site (pas au retour d'une page projet).
+1. **Intro** : grande télé cathodique réaliste, éteinte au départ ; clic « Allumer la télé » → son de télé (synthétisé, Web Audio) + neige + mon personnage BD à l'écran. Jouée **une seule fois par chargement** du site (pas au retour d'une page projet).
 2. **Accueil** : nom complet (nom de famille en premier, « TRAORÉ » en très grand), fiche « disponible », heure d'Abidjan, ville de nuit animée, boutons contact / projets / CV.
 3. **Profil** : personnage BD + vraie photo en Polaroid, infos, langues, centres d'intérêt, bouton CV.
 4. **Compétences** : bandeau de logos qui défile + catégories.
@@ -30,7 +30,7 @@ Style **comics « Spider-Verse » original** (aucun logo, nom ou image Marvel) :
 6. **Projets** : 4 cartes avec diaporama de captures + bouton « Lire l'étude de cas » : projet Data (hackathon World Data Lab, code sur https://github.com/thegoat12-crypto/hackathon-wdl-chomage), Monster (assistant IA local, Ollama + Qwen3 4B), Manus Scents (e-commerce parfums Next.js + Django REST + Expo, https://github.com/thegoat12-crypto/perfume-ecommerce), Oquartier (projet de groupe Flutter, images = maquettes illustratives).
 7. **Formation**, **Contact** (formulaire **Web3Forms** qui envoie directement dans mon Gmail), pied de page.
 - **Pages détaillées** : `/projets/[slug]` et `/parcours/[slug]`.
-- **Musique** : boucle lo-fi originale (`public/audio/lofi-tzm.mp3`), activée par défaut au premier clic, bouton « SON » en bas à droite.
+- **Musique** : boucle lo-fi originale (`public/audio/lofi-tzm.mp3`), coupée par défaut ; le visiteur l'active avec le bouton « SON » en bas à droite (choix mémorisé).
 - **Statistiques** : Vercel Analytics.
 
 ### Où modifier quoi
